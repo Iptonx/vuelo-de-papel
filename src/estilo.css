@@ -1,0 +1,51 @@
+:root { --tinta: #1f2f8f; --azul: #1f2f8f; --rojo: #d92b3f; --papel: #fffdf5; --halo: #fffdf5 }
+h1, #marcador, #grito, #detenido h2 { text-shadow: 3px 0 var(--halo), -3px 0 var(--halo), 0 3px var(--halo), 0 -3px var(--halo), 2px 2px var(--halo), -2px 2px var(--halo), 2px -2px var(--halo), -2px -2px var(--halo) }
+* { box-sizing: border-box; min-width: 0 }
+html, body { height: 100%; margin: 0; overflow: hidden }
+body { background: #ff7a5c; color: var(--tinta); font: 22px/1.25 'Gochi Hand', 'Comic Sans MS', cursive; user-select: none; -webkit-user-select: none }
+button { font: inherit; color: inherit; cursor: pointer; -webkit-tap-highlight-color: transparent }
+:focus-visible { outline: 3px dashed var(--tinta); outline-offset: 4px }
+#escena { position: fixed; inset: 0; width: 100%; height: 100%; touch-action: none }
+h1, h2, p, dl, dd { margin: 0 }
+
+#marcador { position: fixed; top: max(12px, env(safe-area-inset-top)); left: clamp(16px, 3vw, 40px); pointer-events: none }
+#puntos { display: block; font-size: clamp(56px, 8vw, 92px); font-weight: 400; line-height: .95 }
+#marcador span { display: flex; align-items: center; gap: 8px; font-size: 28px }
+#marcador b { font-weight: 400 }
+.estrella { width: 26px; height: 26px; background: #ffd000; clip-path: polygon(50% 0, 63% 34%, 100% 36%, 71% 59%, 82% 95%, 50% 74%, 18% 95%, 29% 59%, 0 36%, 37% 34%) }
+#mandos { position: fixed; top: max(16px, env(safe-area-inset-top)); right: clamp(16px, 3vw, 40px); display: flex; gap: 8px }
+#mandos button { min-height: 44px; padding: 0 16px; background: var(--halo); border: 2.5px solid; border-radius: 14px 22px 12px 24px / 22px 12px 24px 14px }
+#sonido[aria-pressed=false] { text-decoration: line-through }
+
+#grito { position: fixed; left: 0; right: 0; top: 24%; text-align: center; font-size: clamp(34px, 5vw, 56px); opacity: 0; pointer-events: none; transform: rotate(-3deg) }
+#grito.ver { animation: grito 1.3s ease-out }
+@keyframes grito { 0% { opacity: 0; transform: rotate(-3deg) scale(.6) } 15%, 70% { opacity: 1; transform: rotate(-3deg) } 100% { opacity: 0; transform: rotate(-3deg) translateY(-20px) } }
+
+section { position: fixed; inset: 0; display: none; flex-direction: column; align-items: center; justify-content: center; text-align: center; padding: 16px; pointer-events: none }
+section button { pointer-events: auto }
+.grande { padding: 8px 34px 10px; font-size: 34px; color: #fff; background: var(--azul); border: 0; border-radius: 18px 30px 16px 32px / 30px 16px 32px 18px; transition: transform .12s }
+.grande:hover { transform: rotate(-2deg) scale(1.05) }
+#inicio { justify-content: flex-start; padding-top: clamp(80px, 11vh, 130px) }
+h1 { font-size: clamp(58px, 11vw, 136px); font-weight: 400; line-height: .9; transform: rotate(-3deg) }
+#inicio p { font-size: clamp(22px, 2.4vw, 28px); margin: 18px 0 }
+#inicio .grande { margin-top: auto }
+#inicio .ayuda { margin: 14px 0 max(18px, 4vh) }
+#inicio p { color: var(--azul); background: var(--papel); padding: 2px 14px 4px; border-radius: 10px }
+.dedo { display: none }
+@media (pointer: coarse) { .raton { display: none } .dedo { display: inline } }
+h2 { font-weight: 400; font-size: 38px; line-height: 1.05 }
+
+.hoja { position: relative; width: min(400px, 100%); padding: 26px 28px 28px 66px; color: var(--azul); text-align: left; transform: rotate(-2deg); border-radius: 4px; box-shadow: 0 14px 0 -4px #0003;
+  background: linear-gradient(90deg, transparent 48px, #e8455a 48px 50px, transparent 50px), repeating-linear-gradient(var(--papel) 0 34px, #a9cdf2 34px 36px) }
+#nota { position: absolute; top: 14px; right: 18px; width: 92px; height: 92px; display: grid; place-items: center; font-size: 56px; color: var(--rojo); border: 4px solid; border-radius: 48% 54% 46% 56% / 56% 46% 54% 48%; transform: rotate(9deg) }
+#comentario { color: var(--rojo); padding-right: 100px; min-height: 90px }
+dl { margin: 18px 0 20px }
+dl div { display: flex; justify-content: space-between; height: 36px; align-items: end }
+#detenido h2 { font-size: 72px; margin-bottom: 20px }
+
+[data-estado=inicio] #inicio, [data-estado=fin] #fin, [data-estado=pausa] #detenido { display: flex }
+[data-estado=inicio] #marcador, [data-estado=fin] #marcador, [data-estado=inicio] #pausa, [data-estado=fin] #pausa, [data-estado=caida] #pausa { visibility: hidden }
+[data-estado=fin] .hoja { animation: cae .45s cubic-bezier(.2, 1.3, .5, 1) }
+@keyframes cae { from { transform: translateY(-110vh) rotate(9deg) } }
+@media (max-height: 520px) { #inicio { padding-top: 56px } h1 { font-size: 56px } #inicio p { margin: 6px 0 } .hoja { zoom: .75 } }
+@media (prefers-reduced-motion: reduce) { .hoja, #grito.ver { animation-duration: .01s } #grito.ver { animation: none; opacity: 1 } }

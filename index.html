@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Vuelo de papel</title>
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='7' fill='%23ff7a5c'/><path d='M27 5 4 14l7 4zM27 5 11 18l2 8 4-5 5 3z' fill='%23fff' stroke='%231f2f8f' stroke-width='1.5' stroke-linejoin='round'/></svg>">
+</head>
+<body data-estado="inicio">
+<canvas id="escena"></canvas>
+
+<div id="marcador">
+  <strong id="puntos">0</strong>
+  <span><i class="estrella"></i><b id="estrellas">0</b></span>
+</div>
+<div id="mandos">
+  <button id="pausa">Pausa</button>
+  <button id="sonido" aria-pressed="true">Sonido</button>
+</div>
+<p id="grito" aria-live="polite"></p>
+
+<section id="inicio">
+  <h1>Vuelo de papel</h1>
+  <p>Esquiva los útiles, junta estrellas y cruza las cintas.</p>
+  <button class="grande" id="despegar">Despegar</button>
+  <p class="ayuda"><span class="raton">Mueve el mouse o usa las flechas</span><span class="dedo">Desliza el dedo para volar</span></p>
+</section>
+
+<section id="fin" aria-labelledby="comentario">
+  <div class="hoja">
+    <p id="nota"></p>
+    <h2 id="comentario"></h2>
+    <dl>
+      <div><dt>Puntos</dt><dd id="f-puntos"></dd></div>
+      <div><dt>Distancia</dt><dd id="f-metros"></dd></div>
+      <div><dt>Estrellas</dt><dd id="f-estrellas"></dd></div>
+      <div><dt>Récord</dt><dd id="f-record"></dd></div>
+    </dl>
+    <button class="grande" id="otra">Otra vez</button>
+  </div>
+</section>
+
+<section id="detenido">
+  <h2>En pausa</h2>
+  <button class="grande" id="seguir">Seguir</button>
+</section>
+<script type="module" src="/src/main.js"></script>
+</body>
+</html>
