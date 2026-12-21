@@ -4,6 +4,8 @@ Un avión de papel vuela **dentro de un cuaderno**: las montañas son hojas arru
 
 Juego 3D para el navegador, hecho con [Three.js](https://threejs.org), que parece dibujado a mano.
 
+**[▶ Jugar ahora](https://iptonx.github.io/vuelo-de-papel/)** (en computadora o celular, sin instalar nada)
+
 ![Pantalla de inicio de Vuelo de papel](docs/inicio.jpg)
 
 ## El cuaderno cambia de hoja
@@ -58,4 +60,4 @@ Los dibujos, el terreno y los sonidos se generan con código: no hay imágenes n
 
 ## Otras webs de la serie
 
-[Mini planeta](https://github.com/Iptonx/mini-planeta) · [Sombra secreta](https://github.com/Iptonx/sombra-secreta) · [Bolaza](https://github.com/Iptonx/bolaza)
+[Mini planeta](https://github.com/Iptonx/mini-planeta) · [Sombra secreta](https://github.com/Iptonx/sombra-secreta) · [Bolaza](https://github.com/Iptonx/bolaza) · [Tumbatodo](https://github.com/Iptonx/tumbatodo)
